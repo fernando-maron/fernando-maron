@@ -1,36 +1,59 @@
-<a href="https://linkedin.com/in/fmaron">
-    <img src="https://storage.googleapis.com/gweb-cloudblog-publish/original_images/MLOps_Kloeckner_Hero_Banner_1920x946.gif" alt="MasterHead" width="1000" height="400">
-</a>
-<h1 align="center">Hi 👋, I'm Fernando Maron</h1>
-<h3 align="center">A passionate Data Scientist trying to extract insights from datasets using some interesting programming tools</h3>
-<img align="right" alt="Coding" width="400" src="https://gist.github.com/MedRedha/fd8e2481bde2610c96b9aafde543879c/raw/88624e8d31c4295973dcb7c900dacf0edc0a6d99/coding.gif">
+# Hi, I'm Fernando 👋
 
-- 🔭 I’m currently working on [Predicting Petrobras shares using an MLP model](https://github.com/up841068/petropredict)
+Data engineer working remotely from Brazil. I build batch pipelines with Python, SQL and Airflow, and I like data work that changes a real decision.
 
-- 🌱 I’m currently learning **MLP models**
+**Open to remote Data Engineer roles**, with good overlap with US hours. You can reach me on [LinkedIn](https://linkedin.com/in/fmaron).
 
-- 🏁 My latest project was on [Impact of Renewable Energy Adoption on GDP](https://github.com/up841068/energy-economic-growth)
+## What I'm building now
 
-- 👯 I’m looking to collaborate on **any interesting DS projects**
+**[us-power-weather](https://github.com/fernando-maron/us-power-weather)**: how does weather drive electricity demand in the US? A daily batch pipeline that joins hourly grid demand from the EIA API with hourly weather from Open-Meteo for five US grid areas.
 
-- 👨‍💻 All of my projects are available in [my repository](https://github.com/up841068/)
+```mermaid
+flowchart LR
+    A[EIA API<br/>hourly demand] --> C[Python ingestion<br/>pagination, retries]
+    B[Open-Meteo<br/>hourly weather] --> C
+    C --> D[(Bronze<br/>raw JSON)]
+    D --> E[(Silver<br/>typed, deduplicated, UTC)]
+    E --> F[(Gold<br/>dbt star schema)]
+    F --> G[Dashboard]
+    H[Airflow in Docker<br/>daily run] -.-> C
+```
 
-- 💬 Ask me about **Python, ML, DL, SQL, or what I'm listening to lately🎵**
+Progress towards the first version (January 2027):
 
-- 📫 How to reach me **fernando.maron@myport.ac.uk**
+- [ ] Source check, in progress: polling both APIs to see how new hours arrive and get revised
+- [ ] Ingestion of demand and weather, with history from 2024
+- [ ] Bronze, silver and gold layers, with a dbt star schema
+- [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
+- [ ] Tests (pytest and dbt tests) running in CI on every pull request
+- [ ] README with the architecture, tool choices, real volumes and the limits of the data
 
-- ⚡ Fun fact **I say please and thanks to chatGPT**
+Next: cloud resources with Terraform, Spark, and European data to look at how weather drives electricity prices.
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/fmaron" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="fmaron" height="30" width="40" /></a>
-</p>
+## What I've done
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.docker.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> <a href="https://cloud.google.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="gcp" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://www.mathworks.com/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" alt="matlab" width="40" height="40"/> </a> <a href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noreferrer"> <img src="https://www.svgrepo.com/show/303229/microsoft-sql-server-logo.svg" alt="mssql" width="40" height="40"/> </a> <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="40" height="40"/> </a> <a href="https://seaborn.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="seaborn" width="40" height="40"/> </a> <a href="https://www.sqlite.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="sqlite" width="40" height="40"/> </a> <a href="https://www.tensorflow.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" alt="tensorflow" width="40" height="40"/> </a> <a href="https://zapier.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/zapier/zapier-icon.svg" alt="zapier" width="40" height="40"/> </a> </p>
+Three years as a data engineer and analyst for a retail and distribution network with 10+ stores and about 20k SKUs, fully remote from Brazil since 2025:
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=up841068&show_icons=true&locale=en&layout=compact" alt="up841068" /></p>
+- Brought Python, Airflow and Docker to a team that worked in Excel and SQL Server, then designed and operated about 25 production Airflow DAGs with retries and email alerts.
+- Rebuilt the purchasing recommendation engine as a REST API (Flask). Generation time fell from about 75 minutes to 3 minutes.
+- Rolled out stock levels based on each store's own demand: store inventory fell by about 40% with no impact on sales.
+- Replaced a yearly average with regression for trending SKUs: forecast error (WAPE) fell from 27% to 15% in a backtest.
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=up841068&show_icons=true&locale=en" alt="up841068" /></p>
+That code belongs to the company, so it isn't public here.
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=up841068&" alt="up841068" /></p>
+## Stack
+
+- **Daily, in production:** Python (pandas), SQL (SQL Server), Apache Airflow, Docker, Git, Linux
+- **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn
+- **Learning now:** dbt, Terraform, GCP and BigQuery, Spark
+
+## Earlier work (data science, 2023)
+
+- [energy-economic-growth](https://github.com/fernando-maron/energy-economic-growth): impact of renewable energy adoption on GDP
+- [petropredict](https://github.com/fernando-maron/petropredict): predicting Petrobras share prices with an MLP model
+
+## Background
+
+BSc in Physics, Astrophysics and Cosmology (University of Portsmouth) and a Postgraduate Diploma in Astrophysics (UCL), where I modelled galaxy dynamics in Python on large datasets. Fluent in English, native in Portuguese.
+
+Fun fact: I still say please and thanks to AI assistants.
