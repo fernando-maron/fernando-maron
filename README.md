@@ -55,5 +55,3 @@ That code belongs to the company, so it isn't public here.
 ## Background
 
 BSc in Physics, Astrophysics and Cosmology (University of Portsmouth) and a Postgraduate Diploma in Astrophysics (UCL), where I modelled galaxy dynamics in Python on large datasets. Fluent in English, native in Portuguese.
-
-Fun fact: I still say please and thanks to AI assistants.
