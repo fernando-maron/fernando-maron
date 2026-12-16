@@ -21,7 +21,8 @@ flowchart LR
 
 Progress towards the first version (January 2027):
 
-- [ ] Source check, in progress: polling both APIs to see how new hours arrive and get revised
+- [x] Source check: polled both APIs for 36 hours. Found that EIA revises about 5% of recent hours (only in the first 2 days), that the weather API fills in hours that haven't happened yet, and that both APIs time out sometimes, so the pipeline needs retries
+- [x] Repo, tooling and CI: ruff, pytest, secret scanning, GitHub Actions
 - [ ] Ingestion of demand and weather, with history from 2024
 - [ ] Bronze, silver and gold layers, with a dbt star schema
 - [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
