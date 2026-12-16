@@ -22,7 +22,8 @@ flowchart LR
 Progress towards the first version (January 2027):
 
 - [x] Source check: polled both APIs for 36 hours. Found that EIA revises about 5% of recent hours (only in the first 2 days), that the weather API fills in hours that haven't happened yet, and that both APIs time out sometimes, so the pipeline needs retries
-- [x] Repo, tooling and CI: ruff, pytest, secret scanning, GitHub Actions
+- [x] Repo, tooling and CI: ruff, pytest, secret scanning, GitHub Actions checks on every pull request
+- [ ] CD: automatic deploy with GitHub Actions (infrastructure and dashboard), once they exist
 - [ ] Ingestion of demand and weather, with history from 2024
 - [ ] Bronze, silver and gold layers, with a dbt star schema
 - [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
@@ -46,7 +47,7 @@ That code belongs to the company, so it isn't public here.
 
 - **Daily, in production:** Python (pandas), SQL (SQL Server), Apache Airflow, Docker, Git, Linux
 - **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn
-- **Learning now:** dbt, Terraform, GCP and BigQuery, Spark
+- **Learning now:** dbt, Terraform, AWS (Athena), DuckDB, Spark
 
 ## Earlier work (data science, 2023)
 
