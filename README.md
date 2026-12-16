@@ -46,7 +46,7 @@ That code belongs to the company, so it isn't public here.
 
 - **Daily, in production:** Python (pandas), SQL (SQL Server), Apache Airflow, Docker, Git, Linux
 - **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn
-- **Learning now:** dbt, Terraform, GCP and BigQuery, Spark
+- **Learning now:** dbt, Terraform, AWS (Athena), DuckDB, Spark
 
 ## Earlier work (data science, 2023)
 
