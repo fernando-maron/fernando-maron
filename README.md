@@ -1,6 +1,6 @@
 # Hi, I'm Fernando 👋
 
-Data engineer working remotely from Brazil. I build batch pipelines with Python, SQL and Airflow, and I like data work that changes a real decision.
+Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding dbt, Terraform, BigQuery and Spark through the project below.
 
 **Open to remote Data Engineer roles**, with good overlap with US hours. You can reach me on [LinkedIn](https://linkedin.com/in/fmaron).
 
@@ -55,3 +55,5 @@ That code belongs to the company, so it isn't public here.
 ## Background
 
 BSc in Physics, Astrophysics and Cosmology (University of Portsmouth) and a Postgraduate Diploma in Astrophysics (UCL), where I modelled galaxy dynamics in Python on large datasets. Fluent in English, native in Portuguese.
+
+Fun fact: I still say please and thanks to AI assistants.
