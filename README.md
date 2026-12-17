@@ -1,6 +1,6 @@
 # Hi, I'm Fernando 👋
 
-Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding dbt, Terraform, BigQuery and Spark through the project below.
+Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding dbt, Terraform, AWS (Athena) and Spark through the project below.
 
 **Open to remote Data Engineer roles**, with good overlap with US hours. You can reach me on [LinkedIn](https://linkedin.com/in/fmaron).
 
@@ -22,10 +22,11 @@ flowchart LR
 Progress towards the first version (January 2027):
 
 - [x] Source check: polled both APIs for 36 hours. Found that EIA revises about 5% of recent hours (only in the first 2 days), that the weather API fills in hours that haven't happened yet, and that both APIs time out sometimes, so the pipeline needs retries
-- [x] Repo, tooling and CI: ruff, pytest, secret scanning, GitHub Actions checks on every pull request
+- [x] Repo, tooling and CI: ruff, pytest, secret scanning, GitHub Actions checks on every pull request, and a protected `main` branch (a pull request and a passing check are required)
 - [ ] CD: automatic deploy with GitHub Actions (infrastructure and dashboard), once they exist
-- [ ] Ingestion of demand and weather, with history from 2024
-- [ ] Bronze, silver and gold layers, with a dbt star schema
+- [x] Demand ingestion from the EIA API, with paging, retries and logs that never leak the API key, and raw files kept exactly as received (bronze)
+- [ ] Weather ingestion from Open-Meteo, and history from 2024
+- [ ] Silver and gold layers, with a dbt star schema
 - [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
 - [ ] Tests (pytest and dbt tests) running in CI on every pull request
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
