@@ -26,7 +26,8 @@ Progress towards the first version (January 2027):
 - [ ] CD: automatic deploy with GitHub Actions (infrastructure and dashboard), once they exist
 - [x] Demand ingestion from the EIA API, with paging, retries and logs that never leak the API key, and raw files kept exactly as received (bronze)
 - [ ] Weather ingestion from Open-Meteo, and history from 2024
-- [ ] Silver and gold layers, with a dbt star schema
+- [x] Silver and a first gold table with dbt (demand next to EIA's forecast, with tests), and a first chart that marks the hours EIA may still revise
+- [ ] Weather in the gold layer and the full dbt star schema
 - [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
 - [ ] Tests (pytest and dbt tests) running in CI on every pull request
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
