@@ -25,11 +25,13 @@ Progress towards the first version (January 2027):
 - [x] Repo, tooling and CI: ruff, pytest, secret scanning, GitHub Actions checks on every pull request, and a protected `main` branch (a pull request and a passing check are required)
 - [ ] CD: automatic deploy with GitHub Actions (infrastructure and dashboard), once they exist
 - [x] Demand ingestion from the EIA API, with paging, retries and logs that never leak the API key, and raw files kept exactly as received (bronze)
-- [ ] Weather ingestion from Open-Meteo, and history from 2024
+- [x] Weather ingestion from Open-Meteo, saved raw like the demand, and joined to demand in one table with a chart of demand against temperature
+- [ ] History back to 2024
 - [x] Silver and a first gold table with dbt (demand next to EIA's forecast, with tests), and a first chart that marks the hours EIA may still revise
-- [ ] Weather in the gold layer and the full dbt star schema
+- [x] Weather in the gold layer and the dbt star schema: two fact tables, three dimensions and a join table, with 42 dbt checks
+- [ ] dbt staging replaces the Python silver step (the models already exist and match it row for row)
 - [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
-- [ ] Tests (pytest and dbt tests) running in CI on every pull request
+- [x] Tests (pytest and dbt tests) running in CI on every pull request: dbt runs on tiny fake data, so a broken model cannot be merged
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
 
 Next: cloud resources with Terraform, Spark, and European data to look at how weather drives electricity prices.
