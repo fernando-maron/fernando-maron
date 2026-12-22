@@ -6,7 +6,7 @@ Data engineer working remotely from Brazil. I build batch pipelines and data pro
 
 ## What I'm building now
 
-**[us-power-weather](https://github.com/fernando-maron/us-power-weather)**: how does weather drive electricity demand in the US? A batch pipeline (a daily Airflow run is the next round) that joins hourly grid demand from the EIA API with hourly weather from Open-Meteo for five US grid areas.
+**[us-power-weather](https://github.com/fernando-maron/us-power-weather)**: how does weather drive electricity demand in the US? A batch pipeline (a daily Airflow run in Docker) that joins hourly grid demand from the EIA API with hourly weather from Open-Meteo for five US grid areas.
 
 ```mermaid
 flowchart LR
@@ -16,7 +16,7 @@ flowchart LR
     D --> E[(Staging, dbt<br/>typed, deduplicated, UTC)]
     E --> F[(Gold, dbt<br/>star schema)]
     F --> G[Dashboard]
-    H[Airflow in Docker<br/>daily run] -.-> C
+    H[Airflow in Docker<br/>daily and weekly runs] -.-> C
 ```
 
 Progress towards the first version (January 2027):
@@ -30,12 +30,12 @@ Progress towards the first version (January 2027):
 - [x] Silver and a first gold table with dbt (demand next to EIA's forecast, with tests), and a first chart that marks the hours EIA may still revise
 - [x] Weather in the gold layer and the dbt star schema: two fact tables, three dimensions and a join table, with 42 dbt checks
 - [x] dbt staging replaces the Python silver step: same rows on the real data, and the old tests were ported before the old code was deleted
-- [x] Documentation so far: two short decision records (star schema, staging in dbt) and a dbt docs site with the lineage graph
-- [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
+- [x] Documentation so far: three short decision records (star schema, staging in dbt, Airflow setup) and a dbt docs site with the lineage graph
+- [x] Airflow in Docker: a daily DAG (fetch 4 days, then dbt) and a weekly 30-day one, with retries; a missed day is covered by the next run, and a test shows that reruns leave the tables identical
 - [x] Tests (pytest and dbt tests) running in CI on every pull request: dbt runs on tiny fake data, so a broken model cannot be merged
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
 
-Next: the daily Airflow run, then cloud resources with Terraform, Spark, and European data to look at how weather drives electricity prices.
+Next: cloud resources with Terraform, Spark, and European data to look at how weather drives electricity prices.
 
 ## What I've done
 
