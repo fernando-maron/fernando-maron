@@ -1,20 +1,20 @@
 # Hi, I'm Fernando 👋
 
-Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding dbt, Terraform, AWS (Athena) and Spark through the project below.
+Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding Terraform, AWS (Athena) and Spark through the project below (dbt and DuckDB are already in it).
 
 **Open to remote Data Engineer roles**, with good overlap with US hours. You can reach me on [LinkedIn](https://linkedin.com/in/fmaron).
 
 ## What I'm building now
 
-**[us-power-weather](https://github.com/fernando-maron/us-power-weather)**: how does weather drive electricity demand in the US? A daily batch pipeline that joins hourly grid demand from the EIA API with hourly weather from Open-Meteo for five US grid areas.
+**[us-power-weather](https://github.com/fernando-maron/us-power-weather)**: how does weather drive electricity demand in the US? A batch pipeline (a daily Airflow run is the next round) that joins hourly grid demand from the EIA API with hourly weather from Open-Meteo for five US grid areas.
 
 ```mermaid
 flowchart LR
     A[EIA API<br/>hourly demand] --> C[Python ingestion<br/>pagination, retries]
     B[Open-Meteo<br/>hourly weather] --> C
     C --> D[(Bronze<br/>raw JSON)]
-    D --> E[(Silver<br/>typed, deduplicated, UTC)]
-    E --> F[(Gold<br/>dbt star schema)]
+    D --> E[(Staging, dbt<br/>typed, deduplicated, UTC)]
+    E --> F[(Gold, dbt<br/>star schema)]
     F --> G[Dashboard]
     H[Airflow in Docker<br/>daily run] -.-> C
 ```
@@ -29,12 +29,13 @@ Progress towards the first version (January 2027):
 - [ ] History back to 2024
 - [x] Silver and a first gold table with dbt (demand next to EIA's forecast, with tests), and a first chart that marks the hours EIA may still revise
 - [x] Weather in the gold layer and the dbt star schema: two fact tables, three dimensions and a join table, with 42 dbt checks
-- [ ] dbt staging replaces the Python silver step (the models already exist and match it row for row)
+- [x] dbt staging replaces the Python silver step: same rows on the real data, and the old tests were ported before the old code was deleted
+- [x] Documentation so far: two short decision records (star schema, staging in dbt) and a dbt docs site with the lineage graph
 - [ ] Daily Airflow DAG that catches up on missed days, and reruns that never duplicate rows
 - [x] Tests (pytest and dbt tests) running in CI on every pull request: dbt runs on tiny fake data, so a broken model cannot be merged
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
 
-Next: cloud resources with Terraform, Spark, and European data to look at how weather drives electricity prices.
+Next: the daily Airflow run, then cloud resources with Terraform, Spark, and European data to look at how weather drives electricity prices.
 
 ## What I've done
 
@@ -50,8 +51,8 @@ That code belongs to the company, so it isn't public here.
 ## Stack
 
 - **Daily, in production:** Python (pandas), SQL (SQL Server), Apache Airflow, Docker, Git, Linux
-- **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn
-- **Learning now:** dbt, Terraform, AWS (Athena), DuckDB, Spark
+- **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn; dbt and DuckDB in my portfolio project
+- **Learning now:** Terraform, AWS (Athena), Spark
 
 ## Earlier work (data science, 2023)
 
