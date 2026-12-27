@@ -1,6 +1,6 @@
 # Hi, I'm Fernando 👋
 
-Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding AWS (S3 and Athena, built with Terraform) and Spark through the project below (dbt, DuckDB and Terraform are already in it).
+Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding a dashboard and Spark through the project below (dbt, DuckDB, Terraform and AWS Athena are already in it).
 
 **Open to remote Data Engineer roles**, with good overlap with US hours. You can reach me on [LinkedIn](https://linkedin.com/in/fmaron).
 
@@ -30,14 +30,13 @@ Progress towards the first version (January 2027):
 - [x] Silver and a first gold table with dbt (demand next to EIA's forecast, with tests), and a first chart that marks the hours EIA may still revise
 - [x] Weather in the gold layer and the dbt star schema: two fact tables, three dimensions and a join table, with 42 dbt checks
 - [x] dbt staging replaces the Python silver step: same rows on the real data, and the old tests were ported before the old code was deleted
-- [x] Documentation so far: three short decision records (star schema, staging in dbt, Airflow setup) and a dbt docs site with the lineage graph
+- [x] Documentation so far: four short decision records (star schema, staging in dbt, Airflow setup, AWS setup) and a dbt docs site with the lineage graph
 - [x] Airflow in Docker: a daily DAG (fetch 4 days, then dbt) and a weekly 30-day one, with retries; a missed day is covered by the next run, and a test shows that reruns leave the tables identical
-- [x] First AWS step: a private, encrypted S3 bucket created with Terraform (found that the account's organization blocks one region, and moved to another), with the raw files copied in
-- [ ] Athena over the S3 files, and the same dbt models running there
+- [x] AWS, built with Terraform: a private, encrypted S3 bucket with the raw files, a Glue database and an Athena workgroup with a query cost limit; SQL on the S3 files returns the same counts as the local data (found that the account's organization blocks one region, and moved to another)
 - [x] Tests (pytest and dbt tests) running in CI on every pull request: dbt runs on tiny fake data, so a broken model cannot be merged
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
 
-Next: Athena on the S3 data, then a Streamlit dashboard, Spark, and European data to look at how weather drives electricity prices.
+Next: a Streamlit dashboard, then Spark, and European data to look at how weather drives electricity prices.
 
 ## What I've done
 
@@ -53,8 +52,8 @@ That code belongs to the company, so it isn't public here.
 ## Stack
 
 - **Daily, in production:** Python (pandas), SQL (SQL Server), Apache Airflow, Docker, Git, Linux
-- **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn; dbt, DuckDB and Terraform in my portfolio project
-- **Learning now:** AWS (S3 and Athena), Spark
+- **Also used:** REST APIs (Flask), Streamlit, Power BI, pytest, scikit-learn; dbt, DuckDB, Terraform, S3 and Athena in my portfolio project
+- **Learning now:** Spark
 
 ## Earlier work (data science, 2023)
 
