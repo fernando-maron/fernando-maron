@@ -1,6 +1,6 @@
 # Hi, I'm Fernando 👋
 
-Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm adding a dashboard and Spark through the project below (dbt, DuckDB, Terraform and AWS Athena are already in it).
+Data engineer working remotely from Brazil. I build batch pipelines and data products end to end: ingestion from APIs and databases with Python and SQL, orchestration with Airflow, Docker for deployment, and REST APIs, Streamlit and Power BI to put the data in people's hands. Right now I'm polishing the project's dashboard and adding Spark through the project below (dbt, DuckDB, Terraform and AWS Athena are already in it).
 
 **Open to remote Data Engineer roles**, with good overlap with US hours. You can reach me on [LinkedIn](https://linkedin.com/in/fmaron).
 
@@ -33,10 +33,11 @@ Progress towards the first version (January 2027):
 - [x] Documentation so far: four short decision records (star schema, staging in dbt, Airflow setup, AWS setup) and a dbt docs site with the lineage graph
 - [x] Airflow in Docker: a daily DAG (fetch 4 days, then dbt) and a weekly 30-day one, with retries; a missed day is covered by the next run, and a test shows that reruns leave the tables identical
 - [x] AWS, built with Terraform: a private, encrypted S3 bucket with the raw files, a Glue database and an Athena workgroup with a query cost limit; SQL on the S3 files returns the same counts as the local data (found that the account's organization blocks one region, and moved to another)
+- [x] Streamlit dashboard: pick a grid area and a period, see demand over time (hours EIA may still revise are dashed) and demand against temperature, with notes on the data's limits; tested without a browser
 - [x] Tests (pytest and dbt tests) running in CI on every pull request: dbt runs on tiny fake data, so a broken model cannot be merged
 - [ ] README with the architecture, tool choices, real volumes and the limits of the data
 
-Next: a Streamlit dashboard, then Spark, and European data to look at how weather drives electricity prices.
+Next: dashboard polish, then Spark, and European data to look at how weather drives electricity prices.
 
 ## What I've done
 
